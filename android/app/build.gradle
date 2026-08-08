@@ -27,7 +27,7 @@ if (flutterVersionName == null) {
 
 android {
     namespace "com.e.flix"
-    compileSdk flutter.compileSdkVersion
+    compileSdk 34
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -54,10 +54,10 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
-     packagingOptions {
-       // Fixes duplicate libraries build issue, 
-       // when your project uses more than one plugin that depend on C++ libs.
-        pickFirst 'lib/**/libc++_shared.so'
+    packagingOptions {
+        jniLibs {
+            pickFirsts += ['lib/**/libc++_shared.so']
+        }
     }
 
     signingConfigs {
@@ -86,6 +86,8 @@ flutter {
 }
 
 dependencies {
-    implementation 'androidx.multidex:multidex:2.0.1'
+    def multidex_version = "2.0.1"
+    implementation "androidx.multidex:multidex:$multidex_version"
     implementation "androidx.leanback:leanback:1.0.0"
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.0.10")  // Make sure this matches your project's required version
 }
