@@ -1,17 +1,3 @@
-buildscript {
-//    ext.kotlin_version = '2.1.0' // Update to the latest version
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.2.2'
-//        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-        classpath 'com.google.gms:google-services:4.3.15'
-    }
-}
-
 allprojects {
     repositories {
         google()
@@ -23,6 +9,15 @@ rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+// AGP 8.9.1 makes plugins with native code and no NDK of their own fall back to
+// NDK 27.0.12077973, which is not installed. Pin every library plugin to the
+// one NDK kept on this Mac.
+subprojects {
+    plugins.withId("com.android.library") {
+        android { ndkVersion "29.0.14206865" }
+    }
+}
+
 subprojects {
     project.evaluationDependsOn(':app')
 }

@@ -28,7 +28,7 @@ if (flutterVersionName == null) {
 android {
     namespace "com.e.flix"
     compileSdk 34
-    ndkVersion flutter.ndkVersion
+    ndkVersion "29.0.14206865"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

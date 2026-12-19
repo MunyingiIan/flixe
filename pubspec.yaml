@@ -43,7 +43,6 @@ dependencies:
   webview_flutter: ^4.0.0
   http: ^1.2.2
   startapp_sdk: ^1.0.1
-  webview_universal: ^0.0.5
   flutter_launcher_icons: ^0.14.1
   cast: ^2.1.0
   bonsoir: ^5.1.10
